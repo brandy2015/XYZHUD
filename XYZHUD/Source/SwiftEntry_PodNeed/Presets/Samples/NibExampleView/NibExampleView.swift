@@ -31,7 +31,12 @@ extension UIView {
 
     @discardableResult
     func fromNib<T : UIView>() -> T? {
-        guard let contentView = Bundle(for: type(of: self)).loadNibNamed(type(of: self).className, owner: self, options: nil)?.first as? T else {
+        #if SWIFT_PACKAGE
+        let resourceBundle = Bundle.module
+        #else
+        let resourceBundle = Bundle(for: type(of: self))
+        #endif
+        guard let contentView = resourceBundle.loadNibNamed(type(of: self).className, owner: self, options: nil)?.first as? T else {
             return nil
         }
         addSubview(contentView)

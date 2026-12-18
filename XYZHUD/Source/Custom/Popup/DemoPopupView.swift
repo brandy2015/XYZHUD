@@ -22,7 +22,11 @@ class DemoPopupView: UIView, PopupViewContainable, Nibable {
     @IBOutlet weak var closeButton: UIButton! {
         didSet {
             closeButton.imageView?.tintColor = .white
+            #if SWIFT_PACKAGE
+            let bundlePath = Bundle.module
+            #else
             let bundlePath = Bundle(for: self.classForCoder)
+            #endif
 //            let bundleXX = Bundle(path: bundlePath)!
             let closeBTN = UIImage(named: "closeBTN", in: bundlePath, compatibleWith: nil) ?? UIImage()
             closeButton.setImage(closeBTN, for: .normal)
@@ -33,9 +37,11 @@ class DemoPopupView: UIView, PopupViewContainable, Nibable {
 
     var closeButtonTapHandler: (() -> Void)?
 
-    override func awakeFromNib() {
+    nonisolated override func awakeFromNib() {
         super.awakeFromNib()
-        addDropShadow(type: .dynamic, color: .black, opacity: 0.2, radius: 3, shadowOffset: CGSize(width: 0, height: 5))
+        MainActor.assumeIsolated {
+            addDropShadow(type: .dynamic, color: .black, opacity: 0.2, radius: 3, shadowOffset: CGSize(width: 0, height: 5))
+        }
     }
 
     func configureDemoPopupView(popupItem: PopupItem) {

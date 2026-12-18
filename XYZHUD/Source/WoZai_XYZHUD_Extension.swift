@@ -1,3 +1,4 @@
+import Localize_Swift
  
 import UIKit
  //登录系列

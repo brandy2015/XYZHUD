@@ -22,7 +22,11 @@ extension Nibable where Self: UIView {
         
         
         
+        #if SWIFT_PACKAGE
+        return UINib(nibName: nibName, bundle: .module)
+        #else
         return UINib(nibName: nibName, bundle: Bundle(for: self.classForCoder()))
+        #endif
     }
 
     static func view() -> Self {

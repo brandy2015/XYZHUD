@@ -1,3 +1,4 @@
+import Localize_Swift
 //
 //  XYZHUD_XYZQR_Extension.swift
 //  XYZHUD
